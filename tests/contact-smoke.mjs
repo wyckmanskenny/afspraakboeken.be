@@ -16,8 +16,8 @@ for(const [title,html,url] of [['home',home,'https://afspraakboeken.be/'],['pric
  assert.equal(w.document.querySelector('#contact-form'),null);assert.ok(!w.document.body.textContent.includes('door Wycked'));
  await w.happyDOM.close();
 });
-test('Pricing states the annual total, tax basis and absence of automatic charges',()=>{
- assert.match(prices,/€180 per gebruiker per jaar/);assert.match(prices,/exclusief btw/);assert.match(prices,/Geen automatische betaling/);assert.match(prices,/14 dagen/);
+test('Pricing remains on request without a published tariff or automatic charges',()=>{
+ assert.match(prices,/Prijs op aanvraag/);assert.doesNotMatch(prices,/€\s*\d/);assert.match(prices,/Geen automatische betaling/);assert.match(prices,/14 dagen/);
 });
 
 const solutions=fs.readFileSync(new URL('../alles-in-1/index.html',import.meta.url),'utf8'),contact=fs.readFileSync(new URL('../contact/index.html',import.meta.url),'utf8');
@@ -25,7 +25,7 @@ test('All marketing pages share the same header and link to existing feature sec
  const headers=[home,prices,solutions,contact].map(s=>s.match(/<header class="header">[\s\S]*?<\/header>/)[0]);assert.ok(headers.every(x=>x===headers[0]));for(const id of ['contactformulier','afspraken','aanvragen','crm'])assert.ok(solutions.includes('id="'+id+'"'));assert.match(solutions,/extra, betalende module/);
 });
 test('Solutions menu supports opening, Escape and outside click',async()=>{
- const w=new Window({url:'https://afspraakboeken.be/'});w.document.body.innerHTML=home;vm.runInNewContext(code,{document:w.document,location:w.location,URL,console});const details=w.document.querySelector('.solutions-menu');assert.equal(details.querySelector('summary').textContent,'Oplossingen');assert.equal(w.document.querySelector('#navigation a[href="/#voor-jouw-zaak"]'),null);assert.equal(w.document.querySelector('#navigation a[href="/contact/"]').textContent,'Contacteer ons');details.dispatchEvent(new w.PointerEvent('pointerenter',{pointerType:'touch'}));assert.equal(details.open,false);details.dispatchEvent(new w.PointerEvent('pointerenter',{pointerType:'mouse'}));assert.equal(details.open,true);details.dispatchEvent(new w.PointerEvent('pointerleave',{pointerType:'mouse'}));await new Promise(r=>setTimeout(r,250));assert.equal(details.open,false);details.open=true;w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(details.open,false);details.open=true;w.document.body.click();assert.equal(details.open,false);await w.happyDOM.close();
+ const w=new Window({url:'https://afspraakboeken.be/'});w.happyDOM.setWindowSize({width:1440,height:900});w.document.body.innerHTML=home;vm.runInNewContext(code,{document:w.document,location:w.location,URL,console});const details=w.document.querySelector('.solutions-menu');assert.equal(details.querySelector('summary').textContent,'Oplossingen');assert.equal(w.document.querySelector('#navigation a[href="/#voor-jouw-zaak"]'),null);assert.equal(w.document.querySelector('#navigation a[href="/contact/"]').textContent,'Contacteer ons');details.dispatchEvent(new w.PointerEvent('pointerenter',{pointerType:'touch'}));assert.equal(details.open,false);details.dispatchEvent(new w.PointerEvent('pointerenter',{pointerType:'mouse'}));assert.equal(details.open,true);details.dispatchEvent(new w.PointerEvent('pointerleave',{pointerType:'mouse'}));await new Promise(r=>setTimeout(r,250));assert.equal(details.open,false);details.open=true;w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(details.open,false);details.open=true;w.document.body.click();assert.equal(details.open,false);await w.happyDOM.close();
 });
 test('Information form preserves data after failure and only confirms a successful submission',async()=>{
  const w=new Window({url:'https://afspraakboeken.be/contact/?interesse=crm'});w.document.body.innerHTML=contact;let sent=[],succeed=false;
