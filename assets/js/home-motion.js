@@ -31,7 +31,7 @@
     entry.target.classList.remove('reveal-pending'); observer.unobserve(entry.target);
    }
   }, {rootMargin: '0px 0px 60px 0px', threshold: .04});
-  for (const element of document.querySelectorAll('.product-duo-intro, .lead-proof-heading, .lead-proof-stat, .section-heading, .steps-grid article, .product-gallery-copy, .product-gallery-card, .brand-copy, .feature-overview > h2')) {
+  for (const element of document.querySelectorAll('.product-duo-intro')) {
    if (element.getBoundingClientRect().top < win.innerHeight) continue;
    element.classList.add('reveal-ready', 'reveal-pending'); observer.observe(element);
   }

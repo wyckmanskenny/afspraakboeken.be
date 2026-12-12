@@ -20,7 +20,7 @@ const captions=['Je klant ziet de diensten van jouw zaak.','Een klik op de diens
 const times=['09:00','11:00','14:30'];
 function render(){
  const s=sectors[selected],filled=step>=5;root.style.setProperty('--sector-accent',s.color);root.style.setProperty('--sector-tint',s.tint);root.dataset.step=String(step);root.dataset.sector=selected;
- audience.textContent=step>=7?'2. Dit zie jij als ondernemer':'1. Dit ziet je klant';caption.textContent=captions[step];progress.textContent=(step+1)+' / 9';
+ audience.textContent=step>=7?'Dit zie jij als ondernemer':'Dit ziet je klant';caption.textContent=captions[step];progress.textContent=(step+1)+' / 9';
  let html=`<div class="walk-business"><span aria-hidden="true">${s.business.slice(0,1)}</span><strong>${s.business}</strong></div>`;
  if(step<6)html+=`<div class="walk-steps"><span class="${step<2?'current':''}">1 Dienst</span><span class="${step>=2&&step<4?'current':''}">2 Moment</span><span class="${step>=4?'current':''}">3 Gegevens</span></div>`;
  if(step<2)html+=`<h3>Waarmee kunnen we je helpen?</h3><p>Kies een dienst.</p><div class="walk-service ${step===1?'picked click-pulse':''}"><strong>${s.service}</strong><small>${s.duration}</small>${step===1?'<span class="walk-check">✓</span>':''}</div><div class="walk-service"><strong>${s.other}</strong><small>Op afspraak</small></div>`;

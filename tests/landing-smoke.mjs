@@ -42,3 +42,21 @@ test('Every registration category has a guide with practical examples, benefits 
  }
  await w.happyDOM.close();
 });
+
+test('Public headings use the local Manrope family without decorative type switches',()=>{
+ const styles=fs.readFileSync(new URL('site.css',root),'utf8');
+ assert.match(styles,/--heading:'Manrope'/);
+ assert.match(styles,/h1,h2,h3,h4\{font-family:var\(--heading\)/);
+ for(const font of ['Manrope','DMSans']){
+  const file='assets/fonts/'+font+'.woff';
+  assert.ok(styles.includes('/'+file));
+  assert.ok(fs.statSync(new URL(file,root)).size>0);
+ }
+ for(const url of urls){
+  const html=fs.readFileSync(new URL('.'+new URL(url).pathname+'index.html',root),'utf8');
+  for(const [,heading] of html.matchAll(/<h[123]\b[^>]*>(.*?)<\/h[123]>/gs)){
+   assert.doesNotMatch(heading,/<(?:em|i)\b[^>]*>[^<]+|hero-title-accent/,url);
+  }
+  assert.doesNotMatch(html,/class="(?:step-number|eyebrow)"|class="feature-symbol">0\d</,url);
+ }
+});
