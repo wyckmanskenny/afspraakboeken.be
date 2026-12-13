@@ -58,11 +58,9 @@ pages=[('slim-contactformulier',
     'vast.'),
    ('Krijgt mijn klant een bevestiging?',
     'Na het boeken ziet je klant een bevestigingsscherm. Jij ontvangt een e-mailmelding van de boeking. '
-    'Automatische bevestigingsmails naar klanten worden hier niet als inbegrepen functie aangeboden.'),
+    'Je kan ook een automatische bevestigingsmail voor je klant inschakelen in de instellingen van je websitewidget.'),
    ('Verstuurt het boekingssysteem een afspraakherinnering?',
-    'Automatische afspraakherinneringen per e-mail of sms zijn momenteel niet beschikbaar. De klant ziet na '
-    'de boeking een bevestigingsscherm. Jij ontvangt een e-mailmelding en kunt zelf contact opnemen met je '
-    'klant.')]),
+    'Ja. In je account kies je wanneer de klant een e-mail krijgt. Dat kan drie dagen vooraf, een dag vooraf of op de dag van de afspraak. Je kan ook een eigen boodschap toevoegen.')]),
  ('aanvragen-opvolgen',
   'Aanvragen opvolgen',
   'Eenvoudig leads opvolgen op één bord | Afspraakboeken.be',
@@ -181,9 +179,7 @@ pages=[('slim-contactformulier',
    ('Moet een klant online betalen?',
     'Nee. Deze boekingsflow vraagt geen online betaling. Je rekent af via je eigen werkwijze.'),
    ('Verstuurt het boekingssysteem een afspraakherinnering?',
-    'Automatische afspraakherinneringen per e-mail of sms zijn momenteel niet beschikbaar. De klant ziet na '
-    'de boeking een bevestigingsscherm. Jij ontvangt een e-mailmelding en kunt zelf contact opnemen met je '
-    'klant.')]),
+    'Ja. In je account kies je wanneer de klant een e-mail krijgt. Dat kan drie dagen vooraf, een dag vooraf of op de dag van de afspraak. Je kan ook een eigen boodschap toevoegen.')]),
  ('sector/installateurs',
   'Installateurs',
   'Klantenbeheer en CRM voor installateurs | Afspraakboeken.be',

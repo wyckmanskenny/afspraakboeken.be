@@ -11,7 +11,12 @@ for(const [title,html,url] of [['home',home,'https://afspraakboeken.be/'],['pric
  vm.runInNewContext(code,{document:w.document,location:w.location,URL,console});
  assert.equal(w.document.querySelector('[data-app-link=trial]').href,'https://app.afspraakboeken.be/registreren/?mode=trial');
  assert.ok(w.document.querySelector('a[href="/contact/"]'));
- assert.ok(w.document.querySelector('.preview-bar a').href.includes('/demo/'));
+ const demo=w.document.querySelector(title==='home'?'.hero .hero-play':'.preview-bar a');
+ assert.equal(new URL(demo.href).searchParams.get('mode'),title==='home'?'book':'choose');
+ if(title==='home'){
+  assert.equal(w.document.querySelector('.preview-bar a[data-open-film]').getAttribute('href'),'/assets/demo/afspraakboeken-demo.mp4');
+  assert.ok(w.document.querySelector('a[href*="mode=request"]'));
+ }
  assert.equal(w.document.querySelector('[data-app-link=app]').textContent,'Inloggen');
  assert.equal(w.document.querySelector('#contact-form'),null);assert.ok(!w.document.body.textContent.includes('door Wycked'));
  await w.happyDOM.close();
@@ -35,5 +40,18 @@ test('Information form preserves data after failure and only confirms a successf
  succeed=true;form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,10));assert.equal(form.hidden,true);assert.equal(w.document.getElementById('contact-success').hidden,false);assert.equal(sent[1].url,'https://app.afspraakboeken.be/api/index.php?route=contact');assert.equal(sent[1].data.company,'Testbedrijf');await w.happyDOM.close();
 });
 test('Homepage shortcuts appear at ten percent scroll and disappear above the threshold',async()=>{
- const w=new Window({url:'https://afspraakboeken.be/'});w.document.body.innerHTML=home;Object.defineProperty(w.document.documentElement,'scrollHeight',{value:5000,configurable:true});Object.defineProperty(w,'innerHeight',{value:1000,configurable:true});Object.defineProperty(w,'scrollY',{value:0,writable:true,configurable:true});vm.runInNewContext(code,{document:w.document,location:w.location,URL,console});const bar=w.document.getElementById('floating-actions');assert.equal(bar.hidden,true);w.scrollY=400;w.dispatchEvent(new w.Event('scroll'));assert.equal(bar.hidden,false);assert.ok(bar.querySelector('[data-app-link=booking]').href.includes('mode=choose'));w.scrollY=399;w.dispatchEvent(new w.Event('scroll'));assert.equal(bar.hidden,true);await w.happyDOM.close();
+ const w=new Window({url:'https://afspraakboeken.be/'});w.document.body.innerHTML=home;Object.defineProperty(w.document.documentElement,'scrollHeight',{value:5000,configurable:true});Object.defineProperty(w,'innerHeight',{value:1000,configurable:true});Object.defineProperty(w,'scrollY',{value:0,writable:true,configurable:true});vm.runInNewContext(code,{document:w.document,location:w.location,URL,console});const bar=w.document.getElementById('floating-actions');assert.equal(bar.hidden,true);w.scrollY=400;w.dispatchEvent(new w.Event('scroll'));assert.equal(bar.hidden,false);assert.ok(bar.querySelector('[data-demo-booking]').href.includes('mode=book&'));w.scrollY=399;w.dispatchEvent(new w.Event('scroll'));assert.equal(bar.hidden,true);await w.happyDOM.close();
+});
+
+test('Installation help only prefills an editable message and switching topic protects manual input',async()=>{
+ const w=new Window({url:'https://afspraakboeken.be/contact/?interesse=installatie'});
+ try{
+  const d=w.document;d.body.innerHTML=contact;
+  vm.runInNewContext(fs.readFileSync(new URL('../contact/contact.js',import.meta.url),'utf8'),{document:d,location:w.location,URLSearchParams,FormData:w.FormData,console});
+  const field=d.querySelector('[name=message]'),topic=d.getElementById('interest');
+  assert.match(field.value,/website plaatsen/);
+  topic.value='prijs';topic.dispatchEvent(new w.Event('change'));assert.match(field.value,/prijsvoorstel/);
+  field.value='Kan je me helpen?';topic.value='demo';topic.dispatchEvent(new w.Event('change'));
+  assert.equal(field.value,'Kan je me helpen?');
+ }finally{await w.happyDOM.close();}
 });

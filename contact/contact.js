@@ -1,9 +1,32 @@
 'use strict';
 const infoForm=document.getElementById('contact-form'),infoStatus=document.getElementById('contact-status'),infoButton=infoForm.querySelector('[type=submit]');
-if(new URLSearchParams(location.search).get('interesse')==='crm')infoForm.elements.message.value='Ik ontvang graag meer informatie over de CRM-uitbreiding voor mijn zaak.';
+const messages=new Map([
+ ['crm','Ik ontvang graag meer informatie over de CRM-uitbreiding voor mijn zaak.'],
+ ['opstart','Ik wil graag hulp bij de opstart van Afspraakboeken voor mijn zaak.'],
+ ['installatie','Ik wil mijn formulier op mijn website plaatsen. Kunnen jullie me daarbij helpen?'],
+ ['demo','Ik wil graag een persoonlijke demo. Wanneer past het om samen mijn werkwijze te bekijken?'],
+ ['prijs','Ik ontvang graag een prijsvoorstel voor mijn zaak.']
+]);
+const interest=document.getElementById('interest');
+const message=infoForm.elements.message;
+let suggestion='';
+function chooseTopic(){
+ const next=messages.get(interest.value)||'';
+ if(!message.value.trim()||message.value===suggestion)message.value=next;
+ suggestion=next;
+}
+const requestedTopic=new URLSearchParams(location.search).get('interesse');
+if(messages.has(requestedTopic))interest.value=requestedTopic;
+document.getElementById('contact-interest').hidden=false;
+chooseTopic();
+interest.addEventListener('change',chooseTopic);
 infoForm.addEventListener('submit',async event=>{
  event.preventDefault();if(infoButton.disabled||!infoForm.reportValidity())return;
  const data=Object.fromEntries(new FormData(infoForm));
+ if(messages.has(interest.value)&&data.message.trim()&&data.message!==suggestion){
+  const prefix=interest.selectedOptions[0].textContent+'\n\n';
+  if(prefix.length+data.message.length<=3000)data.message=prefix+data.message;
+ }
  if(!data.name.trim()||!data.company.trim()||!data.message.trim()){infoStatus.textContent='Vul je naam, bedrijfsnaam en vraag in.';return;}
  infoButton.disabled=true;infoStatus.textContent='Je vraag wordt verstuurd…';
  try{

@@ -17,7 +17,8 @@
 .home-page .hero-copy { max-width: 640px; min-width: 0; z-index: 2; container-type: inline-size; }
 .home-page .hero .hero-title { font-size: clamp(3rem, 4.85vw, 4.5rem); line-height: 1.09; letter-spacing: -.045em; }
 
-.home-page .hero-title span { display: block; }
+.home-page .hero .hero-title { text-wrap: balance; overflow-wrap: anywhere; }
+.home-page .hero-play span::first-line { text-decoration: underline; text-underline-offset: 4px; }
 .home-page .hero .lead { max-width: 490px; margin-top: 30px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.65; color: #45616b; }
 .home-page .hero .actions { margin-top: 32px; gap: 22px; align-items: center; }
 .home-page .hero .button { background: #e9c46a; color: #264653; border-color: #e9c46a; box-shadow: 0 8px 20px #c0993e1a; }
